@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Example: agent calls the tools",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "examples.demo_agent_calls",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "cases-server (MCP, stdio)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "servers.cases_server",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Analyst: show case",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sherlock_tools.analyst_cli",
+      "args": ["show", "${input:caseId}"],
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "inputs": [
+    { "id": "caseId", "type": "promptString", "description": "Case ID (CASE-...)" }
+  ]
+}
